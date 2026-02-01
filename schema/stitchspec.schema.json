@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stitchspec.github.io/spec/schema/0.1/stitchspec.schema.json",
+  "title": "StitchSpec Pattern Schema",
+  "type": "object",
+
+  "required": ["StitchSpecVersion", "metadata", "gauge", "pieces"],
+
+  "properties": {
+    "StitchSpecVersion": {
+      "type": "string",
+      "pattern": "^0\\.1$"
+    },
+
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+
+    "metadata": {
+      "type": "object",
+      "required": ["name", "craft"],
+      "properties": {
+        "name": { "type": "string" },
+        "craft": { "enum": ["knitting", "crochet"] },
+        "difficulty": {
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "author": { "type": "string" },
+        "license": { "type": "string" }
+      }
+    },
+
+    "gauge": {
+      "type": "object",
+      "required": ["stitchesPer10cm", "rowsPer10cm"],
+      "properties": {
+        "stitchesPer10cm": { "type": "number", "minimum": 1 },
+        "rowsPer10cm": { "type": "number", "minimum": 1 }
+      }
+    },
+
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+
+    "pieces": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/piece"
+      }
+    }
+  },
+
+  "$defs": {
+    "piece": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["tube", "flat"]
+        },
+
+        "castOn": {
+          "$ref": "#/$defs/expression"
+        },
+
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        }
+      }
+    },
+
+    "section": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "rows": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1 },
+            { "$ref": "#/$defs/expression" }
+          ]
+        }
+      }
+    },
+
+    "expression": {
+      "type": "object",
+      "required": ["expr"],
+      "properties": {
+        "expr": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+
+  "additionalProperties": false
+}

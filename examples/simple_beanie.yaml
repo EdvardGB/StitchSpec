@@ -1,0 +1,30 @@
+$schema: https://stitchspec.github.io/spec/schema/0.1/stitchspec.schema.json
+
+stitchSpecVersion: "0.1"
+
+metadata:
+  name: Simple Beanie
+  craft: knitting
+  difficulty: beginner
+  author: StitchSpec
+  license: CC-BY-4.0
+
+gauge:
+  stitchesPer10cm: 22
+  rowsPer10cm: 30
+
+parameters:
+  headCircumferenceCm: 56
+  hatLengthCm: 22
+
+pieces:
+  body:
+    type: tube
+    castOn:
+      expr: headCircumferenceCm * stitchesPer10cm / 10
+    sections:
+      - name: rib
+        rows: 12
+      - name: stockinette
+        rows:
+          expr: hatLengthCm * rowsPer10cm / 10
